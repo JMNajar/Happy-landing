@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horsepower AI — Full Throttle Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ─── RESET & BASE ─── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #0d1b2a;
+    --navy2:  #0f2136;
+    --navy3:  #162840;
+    --red:    #c0392b;
+    --red2:   #e84040;
+    --chrome: #c8d0d8;
+    --chrome2:#8a9bab;
+    --white:  #f0f4f8;
+    --dim:    rgba(240,244,248,.55);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* grain overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: .45;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  h1, h2, h3, h4 { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; line-height: .95; }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 1rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: .85rem 2.2rem;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    border: none; cursor: pointer;
+    transition: background .2s, transform .15s;
+    text-decoration: none;
+  }
+  .btn:hover { background: var(--red2); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    border: 2px solid var(--chrome2);
+    color: var(--chrome);
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+  }
+  .btn-ghost:hover { border-color: var(--red); color: #fff; background: rgba(192,57,43,.12); }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: linear-gradient(180deg, rgba(13,27,42,.96) 0%, rgba(13,27,42,0) 100%);
+    backdrop-filter: blur(4px);
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem; font-weight: 900; letter-spacing: .06em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--red2); }
+  nav a.btn { font-size: .85rem; padding: .6rem 1.6rem; }
+
+  /* ─── MARQUEE ─── */
+  .ticker {
+    position: relative; z-index: 50;
+    background: var(--red);
+    overflow: hidden; padding: .55rem 0;
+    margin-top: 0;
+  }
+  .ticker-track {
+    display: flex; gap: 0;
+    animation: ticker 22s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: .9rem;
+    letter-spacing: .18em; text-transform: uppercase;
+    color: #fff; padding: 0 3rem;
+    flex-shrink: 0;
+  }
+  .ticker-item::after { content: '◆'; margin-left: 3rem; opacity: .6; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 7rem 3rem 4rem;
+    position: relative; overflow: hidden;
+  }
+
+  /* radial glow */
+  .hero::before {
+    content: '';
+    position: absolute; top: -10%; left: -5%;
+    width: 70vw; height: 70vh;
+    background: radial-gradient(ellipse at 30% 40%, rgba(192,57,43,.22) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  /* speed lines */
+  .hero-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    overflow: hidden; opacity: .08;
+  }
+  .hero-lines svg { width: 100%; height: 100%; }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .85rem; letter-spacing: .3em;
+    text-transform: uppercase; color: var(--chrome2);
+    margin-bottom: 1.4rem;
+    opacity: 0; animation: fadeUp .7s .1s forwards;
+  }
+
+  .hero-headline {
+    font-size: clamp(4rem, 11vw, 10rem);
+    font-weight: 900; line-height: .88;
+    color: var(--white);
+    opacity: 0; animation: fadeUp .7s .25s forwards;
+  }
+  .hero-headline em {
+    font-style: italic; color: var(--red2);
+    display: block;
+  }
+
+  .hero-sub {
+    max-width: 540px;
+    font-size: 1.1rem; line-height: 1.65;
+    color: var(--dim);
+    margin-top: 1.8rem; margin-bottom: 2.4rem;
+    opacity: 0; animation: fadeUp .7s .45s forwards;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp .7s .6s forwards;
+  }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp .7s .75s forwards;
+  }
+  .hero-stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.8rem; font-weight: 900; color: var(--red2);
+    line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: .8rem; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--chrome2);
+    margin-top: .25rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .8rem; letter-spacing: .35em;
+    text-transform: uppercase; color: var(--red2);
+    margin-bottom: .75rem;
+  }
+  .section-title {
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    font-weight: 900; color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    font-size: 1.05rem; color: var(--dim);
+    max-width: 560px; line-height: 1.65;
+    margin-bottom: 3rem;
+  }
+
+  /* divider */
+  .slash-divider {
+    width: 100%; height: 60px;
+    background: linear-gradient(170deg, var(--navy) 49%, var(--navy2) 50%);
+  }
+
+  /* ─── SERVICES ─── */
+  .services { background: var(--navy2); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+  }
+  .service-card {
+    background: var(--navy3);
+    padding: 2.2rem 2rem;
+    position: relative; overflow: hidden;
+    clip-path: polygon(0 0, calc(100% - 0px) 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+    transition: background .2s;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--red2);
+    transition: height .3s;
+  }
+  .service-card:hover { background: #1a3050; }
+  .service-card:hover::before { height: 100%; }
+  .service-icon {
+    font-size: 2rem; margin-bottom: 1rem;
+    display: block;
+  }
+  .service-card h3 {
+    font-size: 1.4rem; font-weight: 900;
+    color: var(--white); margin-bottom: .6rem;
+  }
+  .service-card p {
+    font-size: .9rem; color: var(--dim); line-height: 1.6;
+  }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    background: var(--red);
+    padding: 3.5rem 3rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 2rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900; color: #fff;
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .85rem; letter-spacing: .25em;
+    text-transform: uppercase; color: rgba(255,255,255,.7);
+    margin-top: .4rem;
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .hiw { background: var(--navy); }
+  .hiw-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+    position: relative;
+  }
+  .hiw-grid::before {
+    content: '';
+    position: absolute; top: 2.5rem; left: 12.5%;
+    right: 12.5%; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--red2), transparent);
+    pointer-events: none;
+  }
+  .hiw-step {
+    padding: 2rem 1.8rem;
+    text-align: center;
+  }
+  .hiw-num {
+    width: 5rem; height: 5rem;
+    border: 2px solid var(--red);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.4rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem; font-weight: 900; color: var(--red2);
+    position: relative; background: var(--navy);
+    clip-path: polygon(15px 0%, 100% 0%, calc(100% - 15px) 100%, 0% 100%);
+  }
+  .hiw-step h3 {
+    font-size: 1.35rem; font-weight: 900;
+    color: var(--white); margin-bottom: .6rem;
+  }
+  .hiw-step p { font-size: .9rem; color: var(--dim); line-height: 1.6; }
+
+  /* ─── LEAD FORM ─── */
+  .lead-form-section {
+    background: var(--navy2);
+    position: relative; overflow: hidden;
+  }
+  .lead-form-section::before {
+    content: '';
+    position: absolute; bottom: -20%; right: -10%;
+    width: 60vw; height: 60vh;
+    background: radial-gradient(ellipse, rgba(192,57,43,.15) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .form-wrapper {
+    max-width: 720px;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .form-group { display: flex; flex-direction: column; gap: .4rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .8rem; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--chrome2);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(200,208,216,.15);
+    color: var(--white);
+    padding: .8rem 1rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: .95rem;
+    outline: none;
+    transition: border-color .2s, background .2s;
+    width: 100%;
+    -webkit-appearance: none;
+    border-radius: 0;
+  }
+  .form-group select option { background: var(--navy2); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--red2);
+    background: rgba(192,57,43,.07);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit { margin-top: 1.4rem; }
+
+  /* success state */
+  .form-success {
+    display: none;
+    text-align: center; padding: 3rem 2rem;
+  }
+  .form-success-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+  .form-success h3 {
+    font-size: 2.8rem; color: var(--red2);
+    margin-bottom: .8rem;
+  }
+  .form-success p { color: var(--dim); font-size: 1.05rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080f18;
+    padding: 2.5rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+    border-top: 1px solid rgba(200,208,216,.08);
+  }
+  footer .nav-logo { font-size: 1.2rem; }
+  footer p { font-size: .8rem; color: var(--chrome2); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.4rem; }
+    section { padding: 4rem 1.4rem; }
+    .hero { padding: 6rem 1.4rem 3rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .hiw-grid::before { display: none; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Horsepower<span>AI</span></div>
+  <a href="#contact" class="btn">Get Started</a>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker" style="margin-top:64px">
+  <div class="ticker-track">
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">Lead Generation</span>
+    <span class="ticker-item">Marketing Automation</span>
+    <span class="ticker-item">Revenue Intelligence</span>
+    <span class="ticker-item">AI Assistants</span>
+    <span class="ticker-item">CRM Optimization</span>
+    <span class="ticker-item">Content Engine</span>
+    <span class="ticker-item">Lead Generation</span>
+    <span class="ticker-item">Marketing Automation</span>
+    <span class="ticker-item">Revenue Intelligence</span>
+    <span class="ticker-item">AI Assistants</span>
+    <span class="ticker-item">CRM Optimization</span>
+    <span class="ticker-item">Content Engine</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- speed lines SVG -->
+  <div class="hero-lines">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#c8d0d8" stroke-width="1" opacity="1">
+        <line x1="800" y1="0" x2="200" y2="900"/>
+        <line x1="900" y1="0" x2="300" y2="900"/>
+        <line x1="1000" y1="0" x2="400" y2="900"/>
+        <line x1="1100" y1="0" x2="500" y2="900"/>
+        <line x1="1200" y1="0" x2="600" y2="900"/>
+        <line x1="1300" y1="0" x2="700" y2="900"/>
+        <line x1="1400" y1="0" x2="800" y2="900"/>
+        <line x1="1440" y1="100" x2="900" y2="900"/>
+        <line x1="1440" y1="300" x2="1000" y2="900"/>
+      </g>
+    </svg>
+  </div>
+
+  <p class="hero-eyebrow">AI-Powered Marketing for Serious Businesses</p>
+  <h1 class="hero-headline">
+    Full Throttle<br>
+    <em>Growth.</em>
+    No Mercy.
+  </h1>
+  <p class="hero-sub">Horsepower AI builds the automated lead machines, intelligent systems, and revenue engines that most agencies can't even dream about. We put your growth in overdrive.</p>
+  <div class="hero-cta">
+    <a href="#contact" class="btn">Get Your Free Strategy Call</a>
+    <a href="#services" class="btn btn-ghost">See What We Do</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">10×</div>
+      <div class="hero-stat-label">Lead Volume Increase</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">340%</div>
+      <div class="hero-stat-label">Avg. Revenue Growth</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">24/7</div>
+      <div class="hero-stat-label">Automated Pipeline</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">60+</div>
+      <div class="hero-stat-label">Businesses Scaled</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<div class="slash-divider"></div>
+<section class="services" id="services">
+  <p class="section-label">What We Build</p>
+  <h2 class="section-title">Six Cylinders<br>of Pure Growth</h2>
+  <p class="section-desc">Every engine we build is custom-tuned to your market, your audience, and your revenue targets.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">⚡</span>
+      <h3>Lead Engine</h3>
+      <p>Automated multi-channel prospecting that fills your pipeline while you sleep. Cold outreach, retargeting, and inbound capture on full blast.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔧</span>
+      <h3>Automation</h3>
+      <p>Workflows that eliminate busywork and nurture leads from first click to closed deal — without a single manual touchpoint.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📊</span>
+      <h3>Revenue Intel</h3>
+      <p>Real-time dashboards and AI-driven insights that show you exactly where your money is coming from — and where it's being left on the table.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">✍️</span>
+      <h3>Content Engine</h3>
+      <p>High-velocity, on-brand content at scale. Ads, emails, landing pages, and social — produced faster and smarter with AI at the wheel.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🤖</span>
+      <h3>AI Assistants</h3>
+      <p>Custom-built AI agents trained on your business to handle intake, qualify leads, book appointments, and answer questions instantly.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🗂️</span>
+      <h3>CRM Optimization</h3>
+      <p>We wire your CRM into every system you run so no lead slips through the cracks and your team always knows the next right move.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div>
+    <div class="stat-num">10×</div>
+    <div class="stat-label">More Leads</div>
+  </div>
+  <div>
+    <div class="stat-num">340%</div>
+    <div class="stat-label">Revenue Growth</div>
+  </div>
+  <div>
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">Pipeline Working</div>
+  </div>
+  <div>
+    <div class="stat-num">60+</div>
+    <div class="stat-label">Businesses Scaled</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="hiw" id="process">
+  <p class="section-label">The Process</p>
+  <h2 class="section-title">Zero to<br><em style="color:var(--red2);font-style:italic">Redline</em><br>in 4 Steps</h2>
+  <div class="hiw-grid" style="margin-top:3.5rem">
+    <div class="hiw-step">
+      <div class="hiw-num">01</div>
+      <h3>Audit & Strategy</h3>
+      <p>We tear apart your current funnel, find every leak, and build a custom roadmap built for your revenue target.</p>
+    </div>
+    <div class="hiw-step">
+      <div class="hiw-num">02</div>
+      <h3>Build & Integrate</h3>
+      <p>Our team deploys your lead systems, automations, and AI tools — wired directly into your existing stack.</p>
+    </div>
+    <div class="hiw-step">
+      <div class="hiw-num">03</div>
+      <h3>Launch & Load</h3>
+      <p>We flip the switch. Traffic flows in, leads get captured, and your pipeline starts filling from day one.</p>
+    </div>
+    <div class="hiw-step">
+      <div class="hiw-num">04</div>
+      <h3>Optimize & Scale</h3>
+      <p>Continuous testing and AI-driven tuning keeps your system accelerating — never coasting, always pressing forward.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD FORM -->
+<section class="lead-form-section" id="contact">
+  <div class="form-wrapper">
+    <p class="section-label">Start Here</p>
+    <h2 class="section-title">Let's Build<br>Your Engine</h2>
+    <p class="section-desc">Fill out the form below and we'll reach out within one business day with a custom growth strategy — no fluff, no obligation.</p>
+
+    <div id="leadForm">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="fname">Full Name</label>
+          <input type="text" id="fname" placeholder="John Smith">
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="john@company.com">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="(555) 000-0000">
+        </div>
+        <div class="form-group">
+          <label for="company">Company Name</label>
+          <input type="text" id="company" placeholder="Acme Corp">
+        </div>
+        <div class="form-group">
+          <label for="revenue">Current Annual Revenue</label>
+          <select id="revenue">
+            <option value="" disabled selected>Select range</option>
+            <option>Under $500K</option>
+            <option>$500K – $1M</option>
+            <option>$1M – $5M</option>
+            <option>$5M – $20M</option>
+            <option>$20M+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="goal">Primary Growth Goal</label>
+          <select id="goal">
+            <option value="" disabled selected>Select goal</option>
+            <option>More qualified leads</option>
+            <option>Better lead conversion</option>
+            <option>Marketing automation</option>
+            <option>AI-powered tools</option>
+            <option>Full growth system</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="message">Tell Us About Your Business</label>
+          <textarea id="message" placeholder="What do you sell, who are your customers, and what's your biggest bottleneck right now?"></textarea>
+        </div>
+      </div>
+      <div class="form-submit">
+        <button class="btn" onclick="submitForm()" style="font-size:1.1rem;padding:1rem 3rem;">
+          Launch My Growth Engine →
+        </button>
+      </div>
+    </div>
+
+    <div class="form-success" id="formSuccess">
+      <div class="form-success-icon">🏁</div>
+      <h3>We're On It.</h3>
+      <p>Your submission is in. Our team will reach out within one business day with a strategy built for your goals. Get ready to shift into high gear.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="nav-logo">Horsepower<span style="color:var(--red2)">AI</span></div>
+  <p>© 2025 Horsepower AI. All rights reserved.</p>
+  <p style="color:var(--chrome2);font-size:.75rem">Built to go fast.</p>
+</footer>
+
+<script>
+  function submitForm() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!fname || !email) {
+      alert('Please enter your name and email to continue.');
+      return;
+    }
+    document.getElementById('leadForm').style.display = 'none';
+    const success = document.getElementById('formSuccess');
+    success.style.display = 'block';
+    success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // Intersection observer for scroll reveals
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.service-card, .hiw-step').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity .55s ease, transform .55s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
